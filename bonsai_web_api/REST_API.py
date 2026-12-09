@@ -1,6 +1,7 @@
 from flask import (
     Blueprint, flash, g, redirect, render_template, request, url_for, jsonify, abort
 )
+from werkzeug.exceptions import BadRequest, UnsupportedMediaType
 
 
 from .utils import json_response, JSON_MIME_TYPE
@@ -110,7 +111,7 @@ def lca_request():
     try:
         data = request.get_json()
         
-    except (TypeError, BadRequest, KeyError):
+    except (TypeError, BadRequest, KeyError, UnsupportedMediaType):
         data = request.form
         
     print(data)
