@@ -15,6 +15,8 @@ We do not yet have a working DB to receive triplestore queries from. However, we
 
 
 ## Install
+Python 3.15 is required.
+
 Clone the repository
 
     git clone https://github.com/BONSAMURAIS/bonsai_web_api
@@ -60,7 +62,7 @@ docker run --rm -it --name bonsai_web_api -p 5000:5000 bonsai_web_api:latest
 Set the environment variables
 
     export FLASK_APP=bonsai_web_api
-    export FLASK_ENV=development
+    export FLASK_DEBUG=1
 
 Initalize the databases if first use
     
@@ -73,7 +75,7 @@ Run local server
 Or on Windows cmd
 
     set FLASK_APP=bonsai_web_api
-    set FLASK_ENV=development
+    set FLASK_DEBUG=1
     flask init-db
     flask run
 
